@@ -1,14 +1,29 @@
 {
-  "name": "my-app",
+  "name": "convertx",
+  "version": "0.20.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "acdev dev",
-    "build": "acdev build",
+    "build": "bun run build:css && acdev build",
+    "build:css": "bun x @tailwindcss/cli -i ./src/convertx/main.css -o ./public/generated.css --minify",
     "check": "acdev check"
   },
-  "devDependencies": {
-    "@acde/api": "file:./.acde-sdk"
+  "dependencies": {
+    "@elysiajs/html": "^1.4.2",
+    "@elysiajs/jwt": "^1.4.2",
+    "@kitajs/html": "^4.2.13",
+    "elysia": "1.4.30",
+    "sanitize-filename": "^1.6.4"
   },
+  "devDependencies": {
+    "@acde/api": "file:./.acde-sdk",
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwind-scrollbar": "^4.0.2",
+    "tailwindcss": "^4.3.3"
+  },
+  "trustedDependencies": [
+    "@tailwindcss/oxide"
+  ],
   "packageManager": "bun@1.4.5"
 }

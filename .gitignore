@@ -1,2 +1,6 @@
 node_modules/
 .acde/
+local_docs/
+
+# local development tools (macOS)
+vendor/dev-bin/
