@@ -49,6 +49,8 @@
 4. **MP4 转 MP3**：选择 `.mp4` → 选 ffmpeg 的 `mp3` → Convert → 结果页 `test.mp3`、`Done`；下载后 `file` 识别为 MPEG ADTS layer III。
 5. **历史记录**：History 页列出每次转换，展开可看输入/输出文件名；行内查看、下载、单个删除都可用；勾选多条后 “Delete Selected” 弹出页面内确认框，确认后行消失并显示 `Deleted N job(s).`。
 
+已在干净 Dopame OS `26.11`（build `26.11.20261121.2786a2a`，x86_64 guest）安装 `.acde` 实测：桌面能启动应用；注册登录、PNG→WebP（96 B RIFF/WebP）、MD→DOCX（Word 2007+，正文正确）、MP4→MP3（MPEG layer III）、三项下载字节一致、History 列出 3 条记录。随包的 `ffmpeg 7.0.2-static`（含 libwebp/libmp3lame）和 `pandoc 3.14` 在 guest 内实际执行。
+
 ## 构建与安装
 
 ```bash
@@ -90,8 +92,8 @@ acdev dev
 ## 总管
 
 - 总管能操作：Convert 页的文件选择框、转换搜索框、格式按钮和 Convert 按钮都有可读名称；结果页每行下载/查看链接带 `aria-label`；历史页每行勾选框、查看、删除带任务编号；删除对话框有标题、说明和 Cancel/Delete 按钮；保存结果、删除结果以文字状态呈现。
-- 总管能调用：当前 acdev 0.1.3 不提供 `acde:actions`，因此未声明 actions。升级到支持 actions 的 acdev 后，可把 `png_to_webp`、`markdown_to_docx`、`mp4_to_mp3` 三个功能映射到现有 `/upload`、`/convert`、`/results/:id` 流程。
+- 总管能调用：**尚未声明 actions**，这一加分项未完成。CI 和干净 guest 使用的 acdev 1.2.3 已提供 `acde:actions` 与 `acdev action`；待补时把 `png_to_webp`、`markdown_to_docx`、`mp4_to_mp3` 三个功能声明到 `acde.config.jsonc`，处理函数复用 `/upload`、`/convert`、`/results/:id` 流程。
 
 ## AI 工具
 
-- omp 编码助手（deepseek/deepseek-v4-flash），配合 acdev 0.1.3 的 `inspect`/`act`/`eval`/`shot`/`console`/`network` 做运行时验证。
+- omp 编码助手（deepseek/deepseek-v4-flash），配合 acdev 0.1.3 的 `inspect`/`act`/`eval`/`shot`/`console`/`network` 做宿主运行时验证；用 acdev 1.2.3 构建、在 Dopame OS guest 内验证安装与转换。

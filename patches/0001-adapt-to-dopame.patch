@@ -716,3 +716,15 @@ index 47dc094..4d58294 100644
                  </td>
                </tr>
              );
+diff --git a/src/pages/root.tsx b/src/pages/root.tsx
+index 1592af3..06fc0cc 100644
+--- a/src/pages/root.tsx
++++ b/src/pages/root.tsx
+@@ -177,6 +177,7 @@ export const root = new Elysia().use(userService).get(
+                   type="file"
+                   name="file"
+                   multiple
++                  aria-label="Choose files to convert"
+                   class="absolute inset-0 size-full cursor-pointer opacity-0"
+                 />
+               </div>

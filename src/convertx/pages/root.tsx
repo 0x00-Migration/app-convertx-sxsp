@@ -177,6 +177,7 @@ export const root = new Elysia().use(userService).get(
                   type="file"
                   name="file"
                   multiple
+                  aria-label="Choose files to convert"
                   class="absolute inset-0 size-full cursor-pointer opacity-0"
                 />
               </div>
